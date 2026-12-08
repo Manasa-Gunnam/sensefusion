@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sensefusion
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SENSEFUSION_TICK
+        value: "1.0"
+      - key: SENSEFUSION_REAL
+        value: "0"
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: GEMINI_API_KEY
+        sync: false

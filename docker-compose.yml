@@ -1,0 +1,21 @@
+services:
+  sensefusion:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sensefusion-app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - SENSEFUSION_TICK=1.0
+      - SENSEFUSION_REAL=0
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash}
+    volumes:
+      - sensefusion-data:/app/backend/models
+      - sensefusion-db:/app/backend
+
+volumes:
+  sensefusion-data:
+  sensefusion-db:
